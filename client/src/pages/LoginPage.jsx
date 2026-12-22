@@ -5,10 +5,10 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import {
   AlertCircleIcon,
   BellIcon,
-  BookOpenIcon,
   CheckCircleIcon,
   EyeIcon,
   EyeOffIcon,
+  HogwartsCrestIcon,
   ShieldCheckIcon,
 } from '../components/Icons';
 import LoadingSpinner from '../components/LoadingSpinner';
@@ -102,17 +102,17 @@ export default function LoginPage() {
       <aside className="auth-brand-panel" aria-label="Smart Study Planner overview">
         <div className="auth-brand-mark">
           <span className="auth-brand-mark-icon" aria-hidden="true">
-            <BookOpenIcon size={20} />
+            <HogwartsCrestIcon size={21} />
           </span>
           <span>Smart Study Planner</span>
         </div>
 
         <div className="auth-hero">
-          <span className="auth-eyebrow">Academic Productivity Suite</span>
-          <h2>Plan every study block with calm, measurable focus.</h2>
+          <span className="auth-eyebrow">Hogwarts Edition</span>
+          <h2>Master every subject like preparing for your O.W.L.s.</h2>
           <p>
-            Organize subjects, schedule local-time reminders, and watch your daily study
-            completion climb — backed by secure MERN authentication.
+            Chronicle every study session on a single illuminated ledger, track owl-post
+            local reminders, and watch your house-inspired progress ring climb.
           </p>
 
           <ul className="auth-feature-list">
@@ -157,14 +157,14 @@ export default function LoginPage() {
         <div className="auth-card">
           <div className="auth-mobile-brand">
             <span className="auth-brand-mark-icon" aria-hidden="true">
-              <BookOpenIcon size={18} />
+              <HogwartsCrestIcon size={19} />
             </span>
             <span>Smart Study Planner</span>
           </div>
 
           <header className="auth-card-header">
-            <h1>Welcome back</h1>
-            <p>Sign in to access your personal study schedule and progress dashboard.</p>
+            <h1>Welcome Back</h1>
+            <p>Sign in to open your study ledger and daily progress scroll.</p>
           </header>
 
           {authNotice ? (

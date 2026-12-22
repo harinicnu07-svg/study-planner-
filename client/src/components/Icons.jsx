@@ -27,6 +27,27 @@ export function BookOpenIcon(props) {
   );
 }
 
+export function HogwartsCrestIcon({ size = 20, className = '' }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12 2.5L19.5 5.5V12.2C19.5 16.9 16.2 20.6 12 22C7.8 20.6 4.5 16.9 4.5 12.2V5.5L12 2.5Z" />
+      <path d="M13.2 7.2L9.2 12.8H12.2L10.8 16.8L14.8 11.2H11.8L13.2 7.2Z" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function DashboardIcon(props) {
   return (
     <IconBase {...props}>

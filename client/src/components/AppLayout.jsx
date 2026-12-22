@@ -2,10 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
-  BookOpenIcon,
   CalendarIcon,
   CloseIcon,
   DashboardIcon,
+  HogwartsCrestIcon,
   LogOutIcon,
   MenuIcon,
   PlusCircleIcon,
@@ -125,7 +125,7 @@ export default function AppLayout() {
   function renderNavItems(onNavigate) {
     return (
       <nav aria-label="Primary">
-        <p className="sidebar-nav-label">Workspace</p>
+        <p className="sidebar-nav-label">Study Ledger</p>
         <ul>
           {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
             <li key={to}>
@@ -151,11 +151,11 @@ export default function AppLayout() {
         <div className="sidebar-inner">
           <NavLink to="/dashboard" className="sidebar-brand">
             <span className="sidebar-brand-icon" aria-hidden="true">
-              <BookOpenIcon size={20} />
+              <HogwartsCrestIcon size={21} />
             </span>
             <span className="sidebar-brand-text">
               <span className="sidebar-brand-title">Smart Study</span>
-              <span className="sidebar-brand-sub">Academic Planner</span>
+              <span className="sidebar-brand-sub">Hogwarts Edition</span>
             </span>
           </NavLink>
 
@@ -184,7 +184,7 @@ export default function AppLayout() {
         <header className="mobile-topbar">
           <NavLink to="/dashboard" className="sidebar-brand" style={{ padding: 0, margin: 0, border: 0 }}>
             <span className="sidebar-brand-icon" aria-hidden="true">
-              <BookOpenIcon size={18} />
+              <HogwartsCrestIcon size={19} />
             </span>
             <span className="sidebar-brand-title">Smart Study Planner</span>
           </NavLink>

@@ -5,10 +5,10 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import {
   AlertCircleIcon,
   BellIcon,
-  BookOpenIcon,
   CheckCircleIcon,
   EyeIcon,
   EyeOffIcon,
+  HogwartsCrestIcon,
   ShieldCheckIcon,
 } from '../components/Icons';
 import LoadingSpinner from '../components/LoadingSpinner';
@@ -144,17 +144,17 @@ export default function RegisterPage() {
       <aside className="auth-brand-panel" aria-label="Smart Study Planner benefits">
         <div className="auth-brand-mark">
           <span className="auth-brand-mark-icon" aria-hidden="true">
-            <BookOpenIcon size={20} />
+            <HogwartsCrestIcon size={21} />
           </span>
           <span>Smart Study Planner</span>
         </div>
 
         <div className="auth-hero">
-          <span className="auth-eyebrow">Built for Focused Learners</span>
-          <h2>Turn coursework deadlines into a structured daily plan.</h2>
+          <span className="auth-eyebrow">Begin Your Term</span>
+          <h2>Turn exam deadlines into a spellbinding daily plan.</h2>
           <p>
-            Create your free student workspace to schedule sessions, monitor due reminders, and
-            track every completed study minute without distractions.
+            Enroll your personal scholar workspace to schedule study blocks, follow
+            local-time reminders, and track every completed study minute with poise.
           </p>
 
           <ul className="auth-feature-list">
@@ -199,14 +199,14 @@ export default function RegisterPage() {
         <div className="auth-card">
           <div className="auth-mobile-brand">
             <span className="auth-brand-mark-icon" aria-hidden="true">
-              <BookOpenIcon size={18} />
+              <HogwartsCrestIcon size={19} />
             </span>
             <span>Smart Study Planner</span>
           </div>
 
           <header className="auth-card-header">
-            <h1>Create your account</h1>
-            <p>Set up your study workspace in under a minute.</p>
+            <h1>Create Your Account</h1>
+            <p>Set up your Hogwarts study ledger in under a minute.</p>
           </header>
 
           {serverError ? (

@@ -20,10 +20,14 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  line-height: 1.5;
+  font-size: 0.95rem;
+  line-height: 1.55;
   color: var(--text-primary);
   background-color: var(--bg-app);
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgba(212, 175, 55, 0.11), transparent 45%),
+    radial-gradient(ellipse at 92% 100%, rgba(116, 0, 1, 0.06), transparent 42%);
+  background-attachment: fixed;
   text-align: start;
 }
 
@@ -42,9 +46,10 @@ h1,
 h2,
 h3,
 h4 {
+  font-family: var(--font-display);
   color: var(--text-primary);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  line-height: 1.24;
+  letter-spacing: 0.015em;
   text-wrap: balance;
 }
 
@@ -55,10 +60,13 @@ p {
 a {
   color: var(--brand-600);
   text-decoration: none;
+  font-weight: 600;
 }
 
 a:hover {
+  color: var(--brand-500);
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 button,
@@ -87,7 +95,7 @@ svg {
   font-variant-numeric: tabular-nums;
 }
 
-/* Focus visible ring (never removed without replacement) */
+/* Focus visible ring (antique gold high-contrast indicator) */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
@@ -115,8 +123,11 @@ svg {
   padding: 0.75rem 1.125rem;
   border-radius: var(--radius-sm);
   background: var(--bg-sidebar);
-  color: var(--text-sidebar-bright);
-  font-weight: 600;
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-mid);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
   box-shadow: var(--shadow-lg);
   transform: translateY(-160%);
   transition: transform 0.18s var(--ease-out);
@@ -127,7 +138,7 @@ svg {
   text-decoration: none;
 }
 
-/* Loading spinner */
+/* Loading spinner (golden ring) */
 .spinner-wrap {
   display: inline-flex;
   align-items: center;
@@ -154,8 +165,8 @@ svg {
 }
 
 .spinner--light {
-  border-color: rgba(255, 255, 255, 0.3);
-  border-top-color: #ffffff;
+  border-color: rgba(242, 207, 102, 0.3);
+  border-top-color: var(--gold-bright);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -175,19 +186,21 @@ svg {
   display: grid;
   place-items: center;
   padding: 2rem;
-  background: var(--bg-app);
+  background-color: var(--bg-app);
+  background-image: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.14), transparent 55%);
 }
 
-/* Shared Buttons */
+/* Shared Buttons — Wax-Seal & Parchment Styles */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-block-size: 2.625rem;
-  padding: 0.55rem 1.1rem;
+  padding: 0.55rem 1.15rem;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
+  font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 600;
   line-height: 1.25;
@@ -215,13 +228,21 @@ svg {
 }
 
 .btn--primary {
-  background: var(--brand-600);
-  color: #ffffff;
-  box-shadow: 0 1px 2px rgba(49, 46, 129, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, #8b1114 0%, #680001 100%);
+  color: #fff8e7;
+  border-color: #a67c1e;
+  box-shadow:
+    0 2px 6px rgba(66, 0, 1, 0.3),
+    inset 0 1px 0 rgba(242, 207, 102, 0.32);
 }
 
 .btn--primary:hover:not(:disabled) {
-  background: var(--brand-700);
+  background: linear-gradient(180deg, #9c1619 0%, #740001 100%);
+  color: #ffffff;
+  border-color: var(--gold-bright);
+  box-shadow:
+    0 4px 12px rgba(66, 0, 1, 0.36),
+    inset 0 1px 0 rgba(242, 207, 102, 0.45);
 }
 
 .btn--secondary {
@@ -233,7 +254,7 @@ svg {
 
 .btn--secondary:hover:not(:disabled) {
   background: var(--bg-surface-hover);
-  border-color: var(--border-strong);
+  border-color: var(--gold-antique);
 }
 
 .btn--success {
@@ -243,7 +264,7 @@ svg {
 }
 
 .btn--success:hover:not(:disabled) {
-  background: #d1fae5;
+  background: #d2ebdc;
 }
 
 .btn--warning {
@@ -253,16 +274,17 @@ svg {
 }
 
 .btn--warning:hover:not(:disabled) {
-  background: #fef3c7;
+  background: #faebc0;
 }
 
 .btn--danger {
   background: var(--overdue-solid);
-  color: #ffffff;
+  color: #fff8f8;
+  border-color: #6b0f19;
 }
 
 .btn--danger:hover:not(:disabled) {
-  background: #be123c;
+  background: #7a0e19;
 }
 
 .btn--danger-ghost {
@@ -311,7 +333,7 @@ svg {
 
 .field-label {
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
@@ -323,6 +345,7 @@ svg {
 .field-hint {
   font-size: 0.8rem;
   color: var(--text-subtle);
+  font-style: italic;
   line-height: 1.4;
 }
 
@@ -335,24 +358,24 @@ svg {
   border: 1.5px solid var(--border-strong);
   background: var(--bg-input);
   color: var(--text-primary);
-  font-size: max(1rem, 0.9375rem);
+  font-size: max(1rem, 0.95rem);
   transition: border-color 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
 }
 
 .field-input::placeholder {
-  color: #64748b;
-  opacity: 0.85;
+  color: #7b6955;
+  opacity: 0.88;
 }
 
 .field-input:hover:not(:disabled),
 .field-select:hover:not(:disabled) {
-  border-color: var(--text-primary);
+  border-color: var(--brand-600);
 }
 
 .field-input:focus-visible,
 .field-select:focus-visible {
   border-color: var(--brand-600);
-  outline: 3px solid rgba(67, 56, 202, 0.2);
+  outline: 3px solid rgba(180, 134, 11, 0.28);
   outline-offset: 0;
 }
 
@@ -362,7 +385,7 @@ svg {
 .field-input:user-invalid,
 .field-select:user-invalid {
   border-color: var(--overdue-solid);
-  background-color: #fff8f8;
+  background-color: #fff6f6;
 }
 
 .field-input.is-valid:not(:placeholder-shown),
@@ -375,7 +398,7 @@ svg {
   align-items: flex-start;
   gap: 0.35rem;
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--overdue-text);
   line-height: 1.35;
 }
@@ -406,7 +429,7 @@ svg {
 
 .password-toggle:hover {
   background: var(--bg-surface-hover);
-  color: var(--text-primary);
+  color: var(--brand-600);
 }
 
 /* Alert banners */
@@ -451,7 +474,7 @@ svg {
   color: var(--brand-800);
 }
 
-/* Progress ring (native <progress> styled with conic-gradient) */
+/* Progress ring — Golden Hourglass / Enchanted Dial (native <progress>) */
 @property --progress-value {
   syntax: '<number>';
   inherits: true;
@@ -468,7 +491,7 @@ svg {
 progress.progress-ring {
   --ring-size: 132px;
   --ring-thickness: 12px;
-  --ring-track: #e2e8f0;
+  --ring-track: #e6dcc6;
   --ring-fill: var(--brand-600);
   width: var(--ring-size);
   height: var(--ring-size);
@@ -482,6 +505,7 @@ progress.progress-ring {
   background-origin: border-box;
   background-clip: border-area;
   transition: --progress-value 0s ease-in-out;
+  box-shadow: inset 0 0 0 1px rgba(140, 102, 20, 0.2);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -541,7 +565,7 @@ progress.progress-ring::-moz-progress-bar {
 
 .progress-ring-percent {
   font-family: var(--font-mono);
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   font-weight: 600;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
@@ -549,22 +573,23 @@ progress.progress-ring::-moz-progress-bar {
 
 .progress-ring-label {
   margin-top: 0.2rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--text-subtle);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--gold-antique);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
 }
 
-/* Linear progress bar (native <progress>) */
+/* Linear progress bar — House Points Tube (native <progress>) */
 progress.progress-bar {
   --bar-radius: 9999px;
-  --bar-track: #e2e8f0;
-  --bar-fill: var(--brand-600);
+  --bar-track: #e6dcc6;
+  --bar-fill: linear-gradient(90deg, #740001 0%, #b8860b 100%);
   width: 100%;
-  height: 0.75rem;
+  height: 0.78rem;
   appearance: none;
-  border: 0 solid;
+  border: 1px solid rgba(140, 102, 20, 0.28);
   border-radius: var(--bar-radius);
   overflow: clip;
   background: var(--bar-track);
@@ -572,7 +597,7 @@ progress.progress-bar {
 }
 
 progress.progress-bar--success {
-  --bar-fill: var(--completed-solid);
+  --bar-fill: linear-gradient(90deg, #1a6944 0%, #2d9160 100%);
 }
 
 progress.progress-bar--warning {
@@ -584,7 +609,7 @@ progress.progress-bar--danger {
 }
 
 progress.progress-bar[value='100'] {
-  --bar-fill: var(--completed-solid);
+  --bar-fill: linear-gradient(90deg, #1a6944 0%, #2d9160 100%);
 }
 
 progress.progress-bar::-webkit-progress-bar {
@@ -620,6 +645,6 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgba(15, 23, 42, 0.56);
-  backdrop-filter: blur(3px);
+  background: rgba(18, 12, 22, 0.68);
+  backdrop-filter: blur(4px);
 }

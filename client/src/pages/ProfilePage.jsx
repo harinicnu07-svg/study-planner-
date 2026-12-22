@@ -89,7 +89,7 @@ export default function ProfilePage() {
           </div>
           <span className="badge badge--completed" style={{ marginTop: '0.25rem' }}>
             <ShieldCheckIcon size={14} />
-            <span>Authenticated via JWT</span>
+            <span>Authenticated via Wizarding Seal (JWT)</span>
           </span>
         </section>
 

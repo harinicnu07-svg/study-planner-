@@ -1,15 +1,17 @@
-/* Authenticated App Shell & Dashboard Styles */
+/* Authenticated App Shell — Hogwarts Academic Ledger */
 
 .app-shell {
   min-height: 100svh;
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-  background: var(--bg-app);
 }
 
-/* Desktop Sidebar (Midnight Navy contrast — full height + sticky inner nav) */
+/* Desktop Sidebar (Great Hall Obsidian-Plum — full height + sticky inner nav) */
 .sidebar {
-  background: var(--bg-sidebar);
+  background:
+    radial-gradient(circle at 25% 8%, rgba(212, 175, 55, 0.14), transparent 36%),
+    radial-gradient(circle at 80% 94%, rgba(116, 0, 1, 0.34), transparent 44%),
+    linear-gradient(180deg, #120e17 0%, #16121b 55%, #200e14 100%);
   color: var(--text-sidebar);
   border-inline-end: 1px solid var(--border-sidebar);
   min-height: 100svh;
@@ -21,7 +23,7 @@
   height: 100svh;
   display: flex;
   flex-direction: column;
-  padding: 1.25rem 0.9rem;
+  padding: 1.25rem 0.95rem;
   overflow-y: auto;
 }
 
@@ -29,11 +31,11 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.35rem 0.6rem 1.25rem;
-  margin-bottom: 0.75rem;
+  padding: 0.35rem 0.55rem 1.25rem;
+  margin-bottom: 0.9rem;
   border-bottom: 1px solid var(--border-sidebar);
   text-decoration: none;
-  color: var(--text-sidebar-bright);
+  color: var(--gold-bright);
 }
 
 .sidebar-brand:hover {
@@ -41,14 +43,16 @@
 }
 
 .sidebar-brand-icon {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.4rem;
+  height: 2.4rem;
   border-radius: 0.65rem;
-  background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+  background: linear-gradient(135deg, #8b1114 0%, #4f0001 100%);
+  border: 1px solid rgba(242, 207, 102, 0.65);
+  color: var(--gold-bright);
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  box-shadow: 0 6px 16px -6px rgba(99, 102, 241, 0.7);
+  box-shadow: 0 6px 16px -6px rgba(212, 175, 55, 0.42);
 }
 
 .sidebar-brand-text {
@@ -58,17 +62,19 @@
 }
 
 .sidebar-brand-title {
-  font-size: 0.95rem;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
   font-weight: 700;
-  color: var(--text-sidebar-bright);
-  letter-spacing: -0.015em;
+  color: var(--gold-bright);
+  letter-spacing: 0.04em;
   line-height: 1.2;
 }
 
 .sidebar-brand-sub {
   font-size: 0.72rem;
   color: var(--text-sidebar-muted);
-  font-weight: 500;
+  font-style: italic;
+  font-weight: 400;
 }
 
 .sidebar-nav {
@@ -76,12 +82,13 @@
 }
 
 .sidebar-nav-label {
-  font-size: 0.68rem;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   color: var(--text-sidebar-muted);
-  padding: 0.25rem 0.75rem 0.55rem;
+  padding: 0.25rem 0.75rem 0.6rem;
 }
 
 .sidebar-nav ul {
@@ -89,41 +96,43 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.3rem;
 }
 
 .nav-link {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.68rem 0.8rem;
+  gap: 0.72rem;
+  padding: 0.68rem 0.85rem;
   border-radius: var(--radius-sm);
   color: var(--text-sidebar);
   font-size: 0.9rem;
   font-weight: 500;
   text-decoration: none;
   border: 1px solid transparent;
-  transition: background-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
+  transition: background-color 0.15s var(--ease-out), color 0.15s var(--ease-out),
+    border-color 0.15s var(--ease-out);
   width: 100%;
   background: transparent;
   text-align: start;
 }
 
 .nav-link:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(212, 175, 55, 0.09);
   color: var(--text-sidebar-bright);
   text-decoration: none;
 }
 
 .nav-link[aria-current='page'] {
   background: var(--bg-sidebar-active);
-  color: var(--text-sidebar-bright);
-  border-color: rgba(129, 140, 248, 0.32);
+  color: var(--gold-bright);
+  border-color: rgba(212, 175, 55, 0.42);
   font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--gold-mid);
 }
 
 .nav-link[aria-current='page'] svg {
-  color: #a5b4fc;
+  color: var(--gold-bright);
 }
 
 .sidebar-footer {
@@ -139,28 +148,32 @@
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.5rem 0.6rem;
+  padding: 0.55rem 0.65rem;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 244, 214, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.18);
 }
 
 .avatar {
-  width: 2.2rem;
-  height: 2.2rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
-  background: linear-gradient(135deg, #6366f1 0%, #3730a3 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, #8b1114 0%, #4d0001 100%);
+  border: 1.5px solid var(--gold-mid);
+  color: var(--gold-bright);
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 
 .avatar--lg {
-  width: 4rem;
-  height: 4rem;
-  font-size: 1.45rem;
+  width: 4.25rem;
+  height: 4.25rem;
+  font-size: 1.5rem;
+  border-width: 2px;
 }
 
 .sidebar-user-meta {
@@ -170,7 +183,7 @@
 }
 
 .sidebar-user-name {
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-sidebar-bright);
   overflow: hidden;
@@ -187,11 +200,12 @@
 }
 
 .logout-btn {
-  color: #fecdd3;
+  color: #f7c6cb;
 }
 
 .logout-btn:hover {
-  background: rgba(225, 29, 72, 0.16);
+  background: rgba(158, 27, 41, 0.28);
+  border-color: rgba(219, 139, 147, 0.35);
   color: #ffffff;
 }
 
@@ -203,8 +217,8 @@
   z-index: 40;
   height: var(--topbar-height);
   padding: 0 1rem;
-  background: var(--bg-sidebar);
-  color: #ffffff;
+  background: linear-gradient(90deg, #120e17 0%, #1c1421 70%, #260f16 100%);
+  color: var(--gold-bright);
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--border-sidebar);
@@ -217,13 +231,13 @@
   width: 2.75rem;
   height: 2.75rem;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  border: 1px solid rgba(212, 175, 55, 0.35);
   background: transparent;
-  color: #ffffff;
+  color: var(--gold-bright);
 }
 
 .mobile-menu-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(212, 175, 55, 0.12);
 }
 
 /* Native <dialog> Navigation Drawer (mobile) */
@@ -242,7 +256,7 @@
 }
 
 .drawer-dialog::backdrop {
-  background: rgba(2, 6, 23, 0.62);
+  background: rgba(12, 8, 16, 0.7);
 }
 
 .drawer-scroller {
@@ -270,7 +284,8 @@
   display: flex;
   flex-direction: column;
   padding: 1.15rem 0.9rem;
-  background: var(--bg-sidebar);
+  background: linear-gradient(180deg, #120e17 0%, #16121b 60%, #200e14 100%);
+  border-inline-end: 1px solid var(--border-sidebar);
   color: var(--text-sidebar);
   scroll-snap-align: start;
   overflow-y: auto;
@@ -292,9 +307,9 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  border: 1px solid rgba(212, 175, 55, 0.35);
   background: transparent;
-  color: #ffffff;
+  color: var(--gold-bright);
 }
 
 /* Main Content Area */
@@ -324,12 +339,14 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(184, 134, 11, 0.22);
 }
 
 .page-header-copy {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.35rem;
 }
 
 .page-date-pill {
@@ -337,7 +354,7 @@
   align-items: center;
   gap: 0.4rem;
   align-self: flex-start;
-  padding: 0.25rem 0.65rem;
+  padding: 0.25rem 0.72rem;
   border-radius: var(--radius-pill);
   background: var(--brand-50);
   border: 1px solid var(--brand-200);
@@ -347,8 +364,9 @@
 }
 
 .page-header h1 {
-  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.95rem);
-  font-weight: 800;
+  font-size: clamp(1.45rem, 1.2rem + 0.85vw, 1.95rem);
+  font-weight: 700;
+  color: var(--brand-600);
 }
 
 .page-subtitle {
@@ -363,7 +381,7 @@
   gap: 0.6rem;
 }
 
-/* Card surface */
+/* Card surface — Illuminated Parchment */
 .card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -387,17 +405,20 @@
 }
 
 .card-title {
-  font-size: 1.05rem;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
   font-weight: 700;
   color: var(--text-primary);
+  letter-spacing: 0.02em;
 }
 
 .card-caption {
-  font-size: 0.825rem;
+  font-size: 0.83rem;
   color: var(--text-subtle);
+  font-style: italic;
 }
 
-/* Stats Grid */
+/* Stats Grid — Four Hogwarts Houses */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -422,7 +443,7 @@
   position: absolute;
   inset-block-start: 0;
   inset-inline: 0;
-  height: 3px;
+  height: 4px;
   background: var(--stat-accent, var(--brand-600));
 }
 
@@ -435,7 +456,7 @@
 }
 
 .stat-card--minutes {
-  --stat-accent: #0284c7;
+  --stat-accent: var(--upcoming-solid);
 }
 
 .stat-card-top {
@@ -446,15 +467,16 @@
 }
 
 .stat-label {
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 700;
   color: var(--text-muted);
 }
 
 .stat-icon {
-  width: 2.15rem;
-  height: 2.15rem;
+  width: 2.2rem;
+  height: 2.2rem;
   border-radius: 0.6rem;
+  border: 1px solid rgba(140, 102, 20, 0.22);
   display: grid;
   place-items: center;
   background: var(--stat-tint, var(--brand-50));
@@ -470,7 +492,7 @@
 }
 
 .stat-card--minutes .stat-icon {
-  --stat-tint: #e0f2fe;
+  --stat-tint: var(--upcoming-bg);
 }
 
 .stat-value {
@@ -485,6 +507,7 @@
 .stat-meta {
   font-size: 0.78rem;
   color: var(--text-subtle);
+  font-style: italic;
 }
 
 /* Dashboard Two-Column Hero: Progress Tracker + Reminder Overview */
@@ -531,10 +554,10 @@
 .progress-formula-note {
   font-size: 0.78rem;
   color: var(--text-subtle);
-  padding: 0.5rem 0.7rem;
+  padding: 0.5rem 0.75rem;
   border-radius: var(--radius-xs);
   background: var(--bg-surface-subtle);
-  border: 1px solid var(--border-subtle);
+  border: 1px dashed var(--border-default);
 }
 
 /* Reminder Breakdown Panel */
@@ -550,7 +573,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.65rem 0.8rem;
+  padding: 0.65rem 0.85rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface-subtle);
@@ -573,12 +596,12 @@
   gap: 0.4rem;
 }
 
-/* Badges (Icon + text — accessible) */
+/* Badges (Icon + text — accessible Hogwarts Houses) */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.25rem 0.62rem;
+  padding: 0.25rem 0.65rem;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
   font-size: 0.74rem;
@@ -643,7 +666,7 @@
   }
 }
 
-/* Session List & Cards */
+/* Session List & Cards — Parchment Scroll Entries */
 .session-list {
   list-style: none;
   padding: 0;
@@ -673,17 +696,17 @@
 
 .session-card--completed {
   --session-stripe: var(--completed-solid);
-  background: #fcfffd;
+  background: #f6faf7;
 }
 
 .session-card--due-now {
   --session-stripe: var(--duenow-solid);
-  background: #fffef9;
+  background: #fffaf0;
 }
 
 .session-card--overdue {
   --session-stripe: var(--overdue-solid);
-  background: #fffafa;
+  background: #fdf5f5;
 }
 
 .session-card--upcoming {
@@ -705,21 +728,25 @@
 }
 
 .session-subject {
-  font-size: 0.78rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   color: var(--brand-700);
   background: var(--brand-50);
-  padding: 0.18rem 0.5rem;
+  border: 1px solid var(--brand-200);
+  padding: 0.2rem 0.55rem;
   border-radius: var(--radius-xs);
 }
 
 .session-topic {
-  font-size: 1rem;
+  font-family: var(--font-sans);
+  font-size: 1.03rem;
   font-weight: 700;
   color: var(--text-primary);
   overflow-wrap: break-word;
+  letter-spacing: 0;
 }
 
 .session-card--completed .session-topic {
@@ -797,18 +824,19 @@
 
 .filter-pill:hover {
   background: var(--bg-surface-hover);
-  border-color: var(--border-strong);
+  border-color: var(--gold-antique);
 }
 
 .filter-pill[aria-pressed='true'] {
   background: var(--brand-600);
-  border-color: var(--brand-600);
-  color: #ffffff;
+  border-color: var(--gold-antique);
+  color: var(--gold-bright);
 }
 
 /* Session Form Card */
 .form-card {
   max-width: 46rem;
+  border-top: 3px solid var(--brand-600);
 }
 
 .form-grid {
@@ -889,6 +917,7 @@
   text-align: center;
   gap: 0.75rem;
   padding: 2rem 1.5rem;
+  border-top: 4px solid var(--brand-600);
 }
 
 .profile-detail-list {
@@ -910,16 +939,17 @@
 }
 
 .profile-detail-row dt {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-subtle);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold-antique);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
 
 .profile-detail-row dd {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-weight: 600;
   color: var(--text-primary);
   overflow-wrap: break-word;
@@ -936,12 +966,13 @@
 }
 
 .empty-state-icon {
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 3.4rem;
+  height: 3.4rem;
   border-radius: 0.95rem;
   display: grid;
   place-items: center;
   background: var(--brand-50);
+  border: 1px solid var(--brand-200);
   color: var(--brand-600);
   margin-bottom: 0.25rem;
 }
@@ -961,7 +992,8 @@
 .confirm-dialog {
   width: min(26rem, calc(100vw - 2rem));
   padding: 1.5rem;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-default);
+  border-top: 4px solid var(--overdue-solid);
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
   color: var(--text-primary);
@@ -969,6 +1001,7 @@
 }
 
 .confirm-dialog-title {
+  font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
@@ -1005,11 +1038,11 @@
   padding: 0.85rem 1.05rem;
   border-radius: var(--radius-md);
   background: var(--bg-sidebar);
-  color: #ffffff;
+  color: var(--text-sidebar-bright);
   font-size: 0.875rem;
   font-weight: 500;
   box-shadow: var(--shadow-lg);
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  border: 1px solid rgba(212, 175, 55, 0.38);
 }
 
 .toast--success {
@@ -1024,7 +1057,7 @@
   margin-inline-start: auto;
   background: transparent;
   border: 0;
-  color: #cbd5e1;
+  color: var(--text-sidebar-muted);
   padding: 0.25rem;
   border-radius: var(--radius-xs);
   display: grid;
@@ -1032,7 +1065,7 @@
 }
 
 .toast-close:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(212, 175, 55, 0.14);
   color: #ffffff;
 }
 

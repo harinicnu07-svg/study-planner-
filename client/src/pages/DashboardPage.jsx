@@ -118,7 +118,7 @@ export default function DashboardPage() {
             {greeting}, {firstName}
           </h1>
           <p className="page-subtitle">
-            Here is your study schedule, live reminder status, and progress for today.
+            Your daily parchment ledger, owl-post reminder status, and progress tracker.
           </p>
         </div>
 
@@ -322,8 +322,8 @@ export default function DashboardPage() {
             </span>
             <h3>No study sessions scheduled for today</h3>
             <p>
-              Start strong by adding your first study session for today with a target duration and
-              local reminder time.
+              Your parchment scroll is blank for today — add your first study session with a
+              target duration and local reminder time.
             </p>
             <Link to="/sessions/new" className="btn btn--primary" style={{ marginTop: '0.5rem' }}>
               <PlusIcon size={17} />
