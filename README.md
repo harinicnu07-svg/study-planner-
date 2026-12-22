@@ -40,7 +40,7 @@ Students frequently rely on scattered notebooks, generic to-do lists, or static 
   - **COMPLETED**: Session marked as `Completed`.
   - **UPCOMING**: Pending session scheduled in the future (later today or a future date).
 - **Daily Progress Tracker**: Formula `(Completed Sessions ÷ Total Sessions) × 100` with safe zero-session handling (`0%`), rendered with semantic native `<progress>` rings and bars styled purely with CSS.
-- **Responsive SaaS UI/UX**: Midnight navy sidebar contrasting with a luminous light workspace, native `<dialog>` delete confirmation, accessible mobile slide-out navigation drawer, loading/error states, and toast notifications.
+- **Responsive Hogwarts Edition UI/UX**: Deep obsidian-plum sidebar contrasting with a warm aged-parchment workspace, crimson wax-seal actions, burnished gold accents, house-coded status badges (Slytherin Emerald, Hufflepuff Amber, Gryffindor Scarlet, Ravenclaw Sapphire), native `<dialog>` delete confirmation, accessible mobile slide-out navigation drawer, loading/error states, and toast notifications.
 
 ---
 
@@ -56,7 +56,7 @@ Students frequently rely on scattered notebooks, generic to-do lists, or static 
 | Password Security | `bcrypt` |
 | API Testing | Postman (v2.1 collection included) |
 | Version Control | Git & GitHub |
-| Hosting | Free-tier platforms (Render/Railway for backend, Vercel/Netlify for frontend) |
+| Hosting | Railway (backend primary), Render (`render.yaml` fallback), Vercel (frontend) |
 
 ---
 
@@ -272,7 +272,7 @@ Compound index: `{ user: 1, studyDate: 1, reminderTime: 1 }`.
 
 ## 12. Deployment Links
 
-See [submission/DEPLOYMENT_LINKS.md](submission/DEPLOYMENT_LINKS.md) for the live deployment checklist and step-by-step MongoDB Atlas, Render, and Vercel/Netlify instructions.
+See [submission/DEPLOYMENT_LINKS.md](submission/DEPLOYMENT_LINKS.md) for the live deployment checklist and step-by-step MongoDB Atlas, Railway (primary), Render (fallback), and Vercel instructions.
 
 - **GitHub Repository**: https://github.com/harinicnu07-svg/study-planner-
 - **Frontend Live URL**: *Pending deployment*

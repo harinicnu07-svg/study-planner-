@@ -47,7 +47,7 @@
 - [x] CSS-only progress ring & linear bars (native `<progress>`, no chart libraries)
 
 ### Phase 6 & 7: UI/UX & Integration
-- [x] Premium SaaS aesthetic (midnight navy sidebar + light workspace + indigo accents + status badges with icons & text)
+- [x] Hogwarts Edition academic UI/UX (obsidian-plum sidebar + aged parchment workspace + crimson/gold accents + house-coded status badges with icons & text)
 - [x] Responsive desktop (`1440px`) and mobile (`390px`) layouts with zero horizontal overflow
 - [x] Centralized Fetch API client (`client/src/services/api.js`) using `VITE_API_URL`
 - [x] JWT sent in `Authorization` header; `TOKEN_EXPIRED` triggers redirect + notice

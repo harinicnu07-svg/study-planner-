@@ -199,6 +199,33 @@
       ]
     },
     {
+      "name": "5b. Create Session Invalid Duration (Expect 400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{tokenA}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subject\": \"Database Systems\",\n  \"topic\": \"Invalid Duration Test\",\n  \"studyDate\": \"{{todayDate}}\",\n  \"duration\": 0,\n  \"reminderTime\": \"19:30\",\n  \"status\": \"Pending\"\n}"
+        },
+        "url": "{{baseUrl}}/api/sessions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Bad request 400', () => pm.response.to.have.status(400));",
+              "pm.test('Error message present', () => pm.expect(pm.response.json().message).to.be.a('string'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
       "name": "6. Get All Sessions (User A)",
       "request": {
         "method": "GET",
@@ -353,6 +380,26 @@
       ]
     },
     {
+      "name": "12b. Unauthorized Access (Invalid JWT - Expect 401)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer invalid.jwt.token" }],
+        "url": "{{baseUrl}}/api/sessions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Unauthorized 401', () => pm.response.to.have.status(401));",
+              "pm.test('INVALID_TOKEN code returned', () => pm.expect(pm.response.json().code).to.eql('INVALID_TOKEN'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
       "name": "13a. Register User B (For Isolation Test)",
       "request": {
         "method": "POST",
@@ -396,7 +443,56 @@
       ]
     },
     {
-      "name": "13c. Cross-User DELETE User A Session (Expect 404)",
+      "name": "13c. Cross-User PUT User A Session (Expect 404)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{tokenB}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subject\": \"Unauthorized\",\n  \"topic\": \"Unauthorized Edit\",\n  \"studyDate\": \"{{todayDate}}\",\n  \"duration\": 15,\n  \"reminderTime\": \"10:00\",\n  \"status\": \"Completed\"\n}"
+        },
+        "url": "{{baseUrl}}/api/sessions/{{sessionId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Not found / isolated 404', () => pm.response.to.have.status(404));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "13d. Cross-User PATCH Status User A Session (Expect 404)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{tokenB}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"Completed\"\n}" },
+        "url": "{{baseUrl}}/api/sessions/{{sessionId}}/status"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Not found / isolated 404', () => pm.response.to.have.status(404));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "13e. Cross-User DELETE User A Session (Expect 404)",
       "request": {
         "method": "DELETE",
         "header": [{ "key": "Authorization", "value": "Bearer {{tokenB}}" }],
