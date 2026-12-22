@@ -1,0 +1,625 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-app);
+  text-align: start;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text-primary);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--brand-600);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+}
+
+.mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus visible ring (never removed without replacement) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Canonical visually-hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 1000;
+  padding: 0.75rem 1.125rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sidebar);
+  color: var(--text-sidebar-bright);
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-160%);
+  transition: transform 0.18s var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  text-decoration: none;
+}
+
+/* Loading spinner */
+.spinner-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 2.5px solid var(--brand-100);
+  border-top-color: var(--brand-600);
+  animation: ssp-spin 0.75s linear infinite;
+}
+
+.spinner--sm {
+  width: 1rem;
+  height: 1rem;
+  border-width: 2px;
+}
+
+.spinner--light {
+  border-color: rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.5s;
+  }
+}
+
+@keyframes ssp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.full-page-loader {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: var(--bg-app);
+}
+
+/* Shared Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 2.625rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  transition:
+    background-color 0.16s var(--ease-out),
+    border-color 0.16s var(--ease-out),
+    color 0.16s var(--ease-out),
+    box-shadow 0.16s var(--ease-out),
+    transform 0.12s var(--ease-out);
+  white-space: nowrap;
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--brand-600);
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(49, 46, 129, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--brand-700);
+}
+
+.btn--secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+}
+
+.btn--success {
+  background: var(--completed-bg);
+  color: var(--completed-text);
+  border-color: var(--completed-border);
+}
+
+.btn--success:hover:not(:disabled) {
+  background: #d1fae5;
+}
+
+.btn--warning {
+  background: var(--duenow-bg);
+  color: var(--duenow-text);
+  border-color: var(--duenow-border);
+}
+
+.btn--warning:hover:not(:disabled) {
+  background: #fef3c7;
+}
+
+.btn--danger {
+  background: var(--overdue-solid);
+  color: #ffffff;
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: #be123c;
+}
+
+.btn--danger-ghost {
+  background: transparent;
+  color: var(--overdue-text);
+  border-color: var(--overdue-border);
+}
+
+.btn--danger-ghost:hover:not(:disabled) {
+  background: var(--overdue-bg);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+.btn--sm {
+  min-block-size: 2.15rem;
+  padding: 0.35rem 0.72rem;
+  font-size: 0.8125rem;
+  gap: 0.35rem;
+}
+
+.btn--lg {
+  min-block-size: 3rem;
+  padding: 0.7rem 1.35rem;
+  font-size: 0.96rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Form controls */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.field-required {
+  color: var(--overdue-solid);
+  margin-inline-start: 0.15rem;
+}
+
+.field-hint {
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+  line-height: 1.4;
+}
+
+.field-input,
+.field-select {
+  width: 100%;
+  min-block-size: 2.85rem;
+  padding: 0.6rem 0.875rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: max(1rem, 0.9375rem);
+  transition: border-color 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
+}
+
+.field-input::placeholder {
+  color: #64748b;
+  opacity: 0.85;
+}
+
+.field-input:hover:not(:disabled),
+.field-select:hover:not(:disabled) {
+  border-color: var(--text-primary);
+}
+
+.field-input:focus-visible,
+.field-select:focus-visible {
+  border-color: var(--brand-600);
+  outline: 3px solid rgba(67, 56, 202, 0.2);
+  outline-offset: 0;
+}
+
+/* Non-intrusive validation styling: only after user interaction or submit */
+.field-input.is-invalid,
+.field-select.is-invalid,
+.field-input:user-invalid,
+.field-select:user-invalid {
+  border-color: var(--overdue-solid);
+  background-color: #fff8f8;
+}
+
+.field-input.is-valid:not(:placeholder-shown),
+.field-input:user-valid:not(:placeholder-shown) {
+  border-color: var(--completed-solid);
+}
+
+.field-error {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--overdue-text);
+  line-height: 1.35;
+}
+
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrap .field-input {
+  padding-inline-end: 3.25rem;
+}
+
+.password-toggle {
+  position: absolute;
+  inset-inline-end: 0.35rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: var(--radius-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-toggle:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+/* Alert banners */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.alert svg {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.alert--error {
+  background: var(--overdue-bg);
+  border-color: var(--overdue-border);
+  color: var(--overdue-text);
+}
+
+.alert--success {
+  background: var(--completed-bg);
+  border-color: var(--completed-border);
+  color: var(--completed-text);
+}
+
+.alert--warning {
+  background: var(--duenow-bg);
+  border-color: var(--duenow-border);
+  color: var(--duenow-text);
+}
+
+.alert--info {
+  background: var(--brand-50);
+  border-color: var(--brand-200);
+  color: var(--brand-800);
+}
+
+/* Progress ring (native <progress> styled with conic-gradient) */
+@property --progress-value {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.progress-ring-wrapper {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+progress.progress-ring {
+  --ring-size: 132px;
+  --ring-thickness: 12px;
+  --ring-track: #e2e8f0;
+  --ring-fill: var(--brand-600);
+  width: var(--ring-size);
+  height: var(--ring-size);
+  appearance: none;
+  border-radius: 50%;
+  border: var(--ring-thickness) solid transparent;
+  background: conic-gradient(
+    var(--ring-fill) calc(var(--progress-value) * 1%),
+    var(--ring-track) 0
+  );
+  background-origin: border-box;
+  background-clip: border-area;
+  transition: --progress-value 0s ease-in-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  progress.progress-ring {
+    transition-duration: 0.45s;
+  }
+}
+
+progress.progress-ring[value='100'] {
+  --ring-fill: var(--completed-solid);
+}
+
+progress.progress-ring::-webkit-progress-bar {
+  display: none;
+  background: none;
+}
+
+progress.progress-ring::-webkit-progress-value {
+  display: none;
+  background: none;
+}
+
+progress.progress-ring::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+
+@supports not (background-clip: border-area) {
+  progress.progress-ring {
+    border: 0;
+    mask-image: radial-gradient(
+      transparent calc(50% - var(--ring-thickness)),
+      black calc(50% - var(--ring-thickness) + 0.5px)
+    );
+  }
+}
+
+@media (forced-colors: active) {
+  progress.progress-ring {
+    forced-color-adjust: none;
+    --ring-fill: CanvasText;
+    --ring-track: Canvas;
+    outline: 1px solid CanvasText;
+  }
+}
+
+.progress-ring-content {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.1;
+  pointer-events: none;
+}
+
+.progress-ring-percent {
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-ring-label {
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Linear progress bar (native <progress>) */
+progress.progress-bar {
+  --bar-radius: 9999px;
+  --bar-track: #e2e8f0;
+  --bar-fill: var(--brand-600);
+  width: 100%;
+  height: 0.75rem;
+  appearance: none;
+  border: 0 solid;
+  border-radius: var(--bar-radius);
+  overflow: clip;
+  background: var(--bar-track);
+  display: block;
+}
+
+progress.progress-bar--success {
+  --bar-fill: var(--completed-solid);
+}
+
+progress.progress-bar--warning {
+  --bar-fill: var(--duenow-solid);
+}
+
+progress.progress-bar--danger {
+  --bar-fill: var(--overdue-solid);
+}
+
+progress.progress-bar[value='100'] {
+  --bar-fill: var(--completed-solid);
+}
+
+progress.progress-bar::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress.progress-bar::-webkit-progress-value {
+  background: var(--bar-fill);
+  border-radius: var(--bar-radius);
+  transition: inline-size 0.35s var(--ease-out);
+}
+
+progress.progress-bar::-moz-progress-bar {
+  background: var(--bar-fill);
+  border-radius: var(--bar-radius);
+  transition: inline-size 0.35s var(--ease-out);
+}
+
+@media (forced-colors: active) {
+  progress.progress-bar {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+    --bar-track: Canvas;
+    --bar-fill: Highlight;
+  }
+}
+
+/* Native <dialog> modal base */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(3px);
+}
