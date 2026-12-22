@@ -108,11 +108,11 @@ export default function LoginPage() {
         </div>
 
         <div className="auth-hero">
-          <span className="auth-eyebrow">Hogwarts Edition</span>
-          <h2>Master every subject like preparing for your O.W.L.s.</h2>
+          <span className="auth-eyebrow">Hogwarts Archive Edition</span>
+          <h2>Structure every study term with quiet academic mastery.</h2>
           <p>
-            Chronicle every study session on a single illuminated ledger, track owl-post
-            local reminders, and watch your house-inspired progress ring climb.
+            Organize coursework inside a serene, candlelit study ledger. Track local-time
+            reminders across all four house indicators and measure daily completion with precision.
           </p>
 
           <ul className="auth-feature-list">
@@ -163,8 +163,8 @@ export default function LoginPage() {
           </div>
 
           <header className="auth-card-header">
-            <h1>Welcome Back</h1>
-            <p>Sign in to open your study ledger and daily progress scroll.</p>
+            <h1>Scholar Sign In</h1>
+            <p>Enter your credentials to open your personal study ledger.</p>
           </header>
 
           {authNotice ? (

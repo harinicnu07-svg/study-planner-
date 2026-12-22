@@ -150,11 +150,11 @@ export default function RegisterPage() {
         </div>
 
         <div className="auth-hero">
-          <span className="auth-eyebrow">Begin Your Term</span>
-          <h2>Turn exam deadlines into a spellbinding daily plan.</h2>
+          <span className="auth-eyebrow">Scholar Enrollment</span>
+          <h2>Turn term deadlines into a disciplined daily record.</h2>
           <p>
-            Enroll your personal scholar workspace to schedule study blocks, follow
-            local-time reminders, and track every completed study minute with poise.
+            Establish your private study archive to schedule focused blocks, monitor local-time
+            reminders, and review measurable completion progress every day.
           </p>
 
           <ul className="auth-feature-list">
@@ -205,8 +205,8 @@ export default function RegisterPage() {
           </div>
 
           <header className="auth-card-header">
-            <h1>Create Your Account</h1>
-            <p>Set up your Hogwarts study ledger in under a minute.</p>
+            <h1>Create Account</h1>
+            <p>Register your private study ledger to begin planning this term.</p>
           </header>
 
           {serverError ? (

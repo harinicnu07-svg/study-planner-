@@ -52,7 +52,7 @@ export default function AddSessionPage() {
           </Link>
           <h1>Add Study Session</h1>
           <p className="page-subtitle">
-            Schedule a focused study block with a local date, duration, and in-app reminder time.
+            Record a focused study session with local date, duration, and reminder time.
           </p>
         </div>
       </header>

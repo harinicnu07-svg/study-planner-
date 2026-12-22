@@ -106,7 +106,7 @@ export default function SessionsPage() {
         <div className="page-header-copy">
           <h1>My Study Sessions</h1>
           <p className="page-subtitle">
-            View, search, edit, complete, or remove any session in your personal study plan.
+            Archive of all scheduled sessions — search, filter, update status, or revise entries.
           </p>
         </div>
 

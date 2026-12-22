@@ -155,7 +155,7 @@ export default function AppLayout() {
             </span>
             <span className="sidebar-brand-text">
               <span className="sidebar-brand-title">Smart Study</span>
-              <span className="sidebar-brand-sub">Hogwarts Edition</span>
+              <span className="sidebar-brand-sub">Hogwarts Archive</span>
             </span>
           </NavLink>
 

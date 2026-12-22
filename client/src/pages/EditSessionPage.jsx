@@ -90,7 +90,7 @@ export default function EditSessionPage() {
           </Link>
           <h1>Edit Study Session</h1>
           <p className="page-subtitle">
-            Update the subject, topic, schedule, reminder time, or completion status.
+            Revise the subject, topic, schedule, reminder time, or completion status.
           </p>
         </div>
       </header>

@@ -1,7 +1,7 @@
-/* Design Tokens — Smart Study Planner (Hogwarts Edition)
- * A-to-Z Wizarding World Palette:
- * Warm aged parchment canvas + Deep Great Hall obsidian-plum sidebar
- * + Gryffindor wax-seal crimson + Burnished Hogwarts gold + House-inspired status hues.
+/* Design Tokens — Smart Study Planner (Hogwarts Archive Edition)
+ * Refined Dark-Academia Wizarding Palette:
+ * Warm ivory-linen parchment + Deep Great Hall obsidian-walnut sidebar
+ * + Oxblood wax-seal crimson + Antique brushed brass/gold + House-coded semantic states.
  * All text/background pairs preserve WCAG 1.4.3 (>= 4.5:1) contrast.
  */
 
@@ -14,94 +14,94 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     monospace;
 
-  /* Surfaces — Warm Aged Parchment & Illuminated Vellum */
-  --bg-app: #f4ecdc;
-  --bg-surface: #fdf9f0;
-  --bg-surface-subtle: #f7f1e3;
-  --bg-surface-hover: #efe6d2;
-  --bg-input: #fffdf8;
+  /* Surfaces — Refined Linen Parchment & Ivory Vellum */
+  --bg-app: #f3ece0;
+  --bg-surface: #fcfaf4;
+  --bg-surface-subtle: #f5efe2;
+  --bg-surface-hover: #ede4d1;
+  --bg-input: #fffdf9;
 
-  /* Great Hall / Astronomy Tower Sidebar & Dark Contrast Surface */
-  --bg-sidebar: #16121b;
-  --bg-sidebar-elevated: #221b2b;
-  --bg-sidebar-active: rgba(212, 175, 55, 0.16);
-  --border-sidebar: rgba(212, 175, 55, 0.24);
-  --text-sidebar: #e7dcc8;
-  --text-sidebar-muted: #b8a88d;
-  --text-sidebar-bright: #fff7e6;
+  /* Great Hall Archive Sidebar (Obsidian-Walnut) */
+  --bg-sidebar: #141016;
+  --bg-sidebar-elevated: #1e1821;
+  --bg-sidebar-active: rgba(197, 160, 89, 0.16);
+  --border-sidebar: rgba(197, 160, 89, 0.28);
+  --text-sidebar: #e6dac4;
+  --text-sidebar-muted: #b09f83;
+  --text-sidebar-bright: #fdf6e7;
 
-  /* Ink Typography Colors (Warm Espresso / Sepia Ink) */
-  --text-primary: #211811;
-  --text-secondary: #3b2f24;
-  --text-muted: #564637;
-  --text-subtle: #6b5946;
+  /* Ink Typography (Rich Espresso & Warm Umber) */
+  --text-primary: #1d1610;
+  --text-secondary: #382c21;
+  --text-muted: #544435;
+  --text-subtle: #695745;
 
-  /* Borders (Antique Brass / Parchment Rules) */
-  --border-subtle: #dfd2b5;
-  --border-default: #c8b691;
-  --border-strong: #806a4d;
+  /* Antique Brass & Parchment Rules */
+  --border-subtle: #e2d7c0;
+  --border-default: #cbb996;
+  --border-strong: #7b6649;
 
-  /* Primary Brand Accent — Gryffindor Crimson & Burnished Gold */
-  --brand-50: #fcf3e3;
-  --brand-100: #f6e4c1;
-  --brand-200: #e5c687;
-  --brand-500: #a62626;
-  --brand-600: #740001;
-  --brand-700: #590001;
-  --brand-800: #420001;
-  --gold-bright: #f2cf66;
-  --gold-mid: #d4af37;
-  --gold-antique: #8c6614;
-  --focus-ring: #9d6f0b;
+  /* Primary Accent — Gryffindor Oxblood & Brushed Gold */
+  --brand-50: #faf3e4;
+  --brand-100: #f2e2c0;
+  --brand-200: #ddc184;
+  --brand-500: #8e1b1f;
+  --brand-600: #6b0d12;
+  --brand-700: #52090d;
+  --brand-800: #3d0609;
+  --gold-bright: #efd07e;
+  --gold-mid: #c5a059;
+  --gold-antique: #85611a;
+  --focus-ring: #966b14;
 
   /* Semantic Status Colors — Hogwarts House Palette (Always paired with icons + text) */
   /* Completed — Slytherin Emerald */
-  --completed-text: #0f4c31;
-  --completed-bg: #e7f3ec;
-  --completed-border: #6ba887;
-  --completed-solid: #1a6944;
+  --completed-text: #0e472e;
+  --completed-bg: #e9f3ed;
+  --completed-border: #6ba485;
+  --completed-solid: #186240;
 
-  /* Due Now — Hufflepuff Amber-Gold */
-  --duenow-text: #6e4502;
-  --duenow-bg: #fdf4da;
-  --duenow-border: #dfb348;
-  --duenow-solid: #be8612;
+  /* Due Now — Hufflepuff Burnished Amber */
+  --duenow-text: #694104;
+  --duenow-bg: #fbf2d9;
+  --duenow-border: #d9ae4c;
+  --duenow-solid: #b57e12;
 
-  /* Overdue — Dark Arts / Scarlet */
-  --overdue-text: #7a0e19;
-  --overdue-bg: #fcebeb;
-  --overdue-border: #db8b93;
-  --overdue-solid: #9e1b29;
+  /* Overdue — Crimson Alert */
+  --overdue-text: #750d18;
+  --overdue-bg: #fbeaea;
+  --overdue-border: #d78a92;
+  --overdue-solid: #961926;
 
-  /* Upcoming — Ravenclaw Sapphire */
-  --upcoming-text: #123163;
-  --upcoming-bg: #eaf0fa;
-  --upcoming-border: #87a3d1;
-  --upcoming-solid: #1e4682;
+  /* Upcoming — Ravenclaw Midnight Sapphire */
+  --upcoming-text: #112f5e;
+  --upcoming-bg: #ebf0f8;
+  --upcoming-border: #87a1cc;
+  --upcoming-solid: #1c427a;
 
-  /* Pending — Hogwarts Stone */
-  --pending-text: #3f352a;
-  --pending-bg: #efe7d7;
-  --pending-border: #c5b496;
+  /* Pending — Warm Archive Stone */
+  --pending-text: #3d3328;
+  --pending-bg: #eee6d6;
+  --pending-border: #c2b294;
 
-  /* Elevation (Warm candlelit sepia shadows) */
-  --shadow-xs: 0 1px 2px rgba(33, 24, 17, 0.08);
-  --shadow-sm: 0 2px 6px rgba(33, 24, 17, 0.07), 0 8px 20px -10px rgba(61, 40, 18, 0.14);
-  --shadow-md: 0 6px 14px -4px rgba(33, 24, 17, 0.1), 0 18px 36px -14px rgba(33, 20, 10, 0.22);
-  --shadow-lg: 0 22px 54px -18px rgba(15, 10, 18, 0.42);
+  /* Elevation (Subtle layered museum shadows) */
+  --shadow-xs: 0 1px 2px rgba(29, 22, 16, 0.06);
+  --shadow-sm: 0 1px 3px rgba(29, 22, 16, 0.05), 0 10px 24px -14px rgba(48, 32, 14, 0.16);
+  --shadow-md: 0 6px 18px -6px rgba(29, 22, 16, 0.1), 0 24px 44px -18px rgba(26, 16, 8, 0.24);
+  --shadow-lg: 0 26px 60px -20px rgba(14, 10, 16, 0.46);
 
-  /* Radii */
-  --radius-xs: 6px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  /* Radii (Sharper, more classical editorial corners) */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
   --radius-pill: 9999px;
 
   /* Layout */
-  --sidebar-width: 268px;
+  --sidebar-width: 272px;
   --topbar-height: 64px;
-  --content-max: 1200px;
+  --content-max: 1220px;
 
   /* Transitions */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
