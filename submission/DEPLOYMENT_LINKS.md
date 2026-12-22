@@ -1,138 +1,160 @@
 # Deployment & Submission Links
 
-> Update the placeholders below **only after** connecting your personal MongoDB Atlas, GitHub, Render, and Vercel accounts and testing the live URLs. No URLs, credentials, or deployment outcomes are fabricated here.
+> Update the live URL placeholders below **only after** deploying and testing them. No live URLs, credentials, or deployment results are fabricated here.
 
 | Deliverable | Status | URL |
 | :--- | :--- | :--- |
 | **GitHub Repository** | Pushed to `main` | https://github.com/harinicnu07-svg/study-planner- |
+| **Backend Deployment (Railway — Primary)** | Ready to deploy (`server/railway.json` configured; pending Railway account login & deploy) | `<PENDING: https://YOUR-RAILWAY-BACKEND-URL>` |
+| **Backend Health Check** | Verified locally (`GET /api/health`) | `<PENDING: https://YOUR-RAILWAY-BACKEND-URL/api/health>` |
+| **Backend Deployment (Render — Fallback)** | Preserved (`render.yaml` kept intact) | `<FALLBACK: not deployed>` |
 | **Frontend Deployment (Vercel)** | Ready to deploy (`client/vercel.json` + Vite build verified) | `<PENDING: https://<app-name>.vercel.app>` |
-| **Backend Deployment (Render)** | Ready to deploy (`render.yaml` + `server/` verified locally) | `<PENDING: https://<service-name>.onrender.com>` |
-| **Backend Health Check** | Verified locally (`GET /api/health`) | `<PENDING: https://<service-name>.onrender.com/api/health>` |
 | **Postman Collection** | Included in repo | `postman/Smart_Study_Planner.postman_collection.json` |
 
 ---
 
 ## Exact Environment Variables Required
 
-### Backend (`server/.env` locally / Render Environment Variables in production)
+### Backend (Railway Variables — Primary / Render — Fallback)
 
-| Variable | Required | Purpose | Example / Value |
+| Variable | Required | Purpose | Value / Guidance |
 | :--- | :--- | :--- | :--- |
-| `PORT` | Local / auto on Render | HTTP port Express binds to (`5000` default) | Render injects automatically (usually `10000`) |
-| `MONGO_URI` | **Yes** | MongoDB Atlas connection string | `mongodb+srv://<user>:<pass>@<cluster>.mongodb.net/smart_study_planner?retryWrites=true&w=majority` |
-| `JWT_SECRET` | **Yes** | Signing key for 7-day JWTs (server refuses to start if unset) | 32+ char cryptographically random string (`generateValue: true` in `render.yaml`) |
-| `CLIENT_URL` | **Yes** | Comma-separated allowed browser origin(s) for CORS (no trailing slash needed) | `https://<app-name>.vercel.app` (or `https://<app-name>.vercel.app,http://localhost:5173`) |
-| `NODE_ENV` | Recommended in prod | Suppresses error stack traces in HTTP 500 JSON responses | `production` (pre-set in `render.yaml`) |
+| `MONGO_URI` | **Yes** | MongoDB Atlas connection string targeting database **`smart_study_planner`** | `mongodb+srv://<new-db-user>:<new-strong-password>@<cluster>.mongodb.net/smart_study_planner?retryWrites=true&w=majority` |
+| `JWT_SECRET` | **Yes** | Secret key for signing 7-day JWTs (server refuses to start if unset) | 32+ char cryptographically random string (do not reuse test secrets) |
+| `CLIENT_URL` | **Yes** | Exact deployed Vercel frontend origin for CORS (comma-separated if multiple) | `https://<app-name>.vercel.app` |
+| `NODE_ENV` | **Yes** | Production mode (suppresses stack traces on HTTP `500` errors) | `production` |
+| `PORT` | Auto-injected | HTTP port Express listens on (`server.js` reads `process.env.PORT` with fallback `5000`) | Leave unset — Railway injects `PORT` automatically |
 
-### Frontend (`client/.env` locally / Vercel Environment Variables in production)
+### Frontend (Vercel Environment Variables)
 
-| Variable | Required | Purpose | Example / Value |
+| Variable | Required | Purpose | Value / Guidance |
 | :--- | :--- | :--- | :--- |
-| `VITE_API_URL` | **Yes** | Backend base URL baked into the bundle at **build time** (trailing `/` or `/api` auto-stripped) | `https://<service-name>.onrender.com` |
+| `VITE_API_URL` | **Yes** | Backend base URL baked into the Vite bundle at **build time** (trailing `/` or `/api` auto-stripped) | `https://YOUR-RAILWAY-BACKEND-URL` |
 
-> **Security note:** `server/.env.example` and `client/.env.example` contain variable names only (`PORT`, `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL`, `VITE_API_URL`). Never commit real `.env` files or secrets to Git.
+> **Security Reminder:**
+> - Rotate your MongoDB Atlas password if it was ever exposed in chat, logs, or screenshots — **do not reuse any previously exposed database password**.
+> - Never commit real `.env` files or secrets to Git. Only variable names are stored in `server/.env.example` and `client/.env.example`.
 
 ---
 
-## Step-by-Step Deployment Guide
+## 1. MongoDB Atlas Database Verification
 
-### 1. MongoDB Atlas Setup (Free M0 Cluster)
-1. Sign in at [MongoDB Atlas](https://www.mongodb.com/atlas) and create a free **M0** cluster.
-2. Under **Database Access**, create a database user with a strong password (avoid unescaped special characters like `@` or `:` in the password, or URL-encode them).
-3. Under **Network Access**, add `0.0.0.0/0` so Render's dynamic outbound IPs can connect (protected by your strong database credentials).
-4. Click **Connect → Drivers** and copy the `mongodb+srv://...` connection string, adding `/smart_study_planner` before `?retryWrites=true&w=majority`.
+Target database name: **`smart_study_planner`**
 
-### 2. Commit and Push to GitHub
-First create an empty repository on GitHub (do **not** initialize it with a README or `.gitignore`), then run inside `O:\smart-study-planner`:
+1. Sign in at [MongoDB Atlas](https://www.mongodb.com/atlas) and open your cluster.
+2. Under **Database Access**, ensure you have a database user with a fresh, strong password (URL-encode special characters like `@`, `:`, `/`, `#`, `%` if present).
+3. Under **Network Access**, allow Railway's outbound connections (`0.0.0.0/0` is standard for dynamic cloud hosting IPs; keep credentials strong).
+4. Under **Connect → Drivers**, copy your `mongodb+srv://` URI and verify the database name **`smart_study_planner`** appears right before `?`:
+   ```text
+   mongodb+srv://<username>:<new-password>@<cluster>.mongodb.net/smart_study_planner?retryWrites=true&w=majority
+   ```
+5. After Railway starts, check the Railway **Deploy Logs** for:
+   ```text
+   MongoDB connected: <cluster-host>/smart_study_planner
+   Smart Study Planner API running on port <port>
+   ```
+   If the log shows `/test` instead of `/smart_study_planner`, update `MONGO_URI` to include `/smart_study_planner` before `?` and redeploy.
 
-```powershell
-Set-Location O:\smart-study-planner
+---
 
-# Set your Git display name (currently unset in local git config)
-git config user.name "Your Full Name"
+## 2. Deploy Backend on Railway (Primary)
 
-# Stage files and confirm NO .env, node_modules, or dist/ files appear
-git add .
-git status --short
+Railway config-as-code is included at [server/railway.json](../server/railway.json) (`builder: NIXPACKS`, `buildCommand: npm install`, `startCommand: npm start`, `healthcheckPath: /api/health`, `restartPolicyType: ON_FAILURE`).
 
-# Create initial commit on main
-git commit -m "Initial commit: Smart Study Planner MERN application"
+### Step A: Railway Account & GitHub Connection
+1. Sign in (or create an account) at [Railway](https://railway.com) using **Continue with GitHub**.
+2. Authorize Railway to access `harinicnu07-svg/study-planner-` (if it does not appear, click **Configure GitHub App** in Railway and grant access to that repository).
 
-# Connect to your GitHub repository and push
-git remote add origin https://github.com/<your-username>/smart-study-planner.git
-git branch -M main
-git push -u origin main
-```
+### Step B: Create Service & Configure Root Directory
+1. Click **New Project → Deploy from GitHub repo**.
+2. Select **`harinicnu07-svg/study-planner-`** (branch: `main`).
+3. Before or right after creation, open the service's **Settings** tab and set:
+   - **Root Directory:** `server`
+   - **Build Command:** `npm install` *(also declared in `server/railway.json`)*
+   - **Start Command:** `npm start` *(also declared in `server/railway.json`)*
+   - **Healthcheck Path:** `/api/health` *(also declared in `server/railway.json`)*
 
-### 3. Deploy Backend on Render (Free Web Service)
+### Step C: Set Environment Variables
+Open the service's **Variables** tab and add:
+- `MONGO_URI` = `<your Atlas connection string with /smart_study_planner>`
+- `JWT_SECRET` = `<generate a 32+ char random secret>`
+  *(PowerShell helper to generate one locally without sharing it:)*
+  ```powershell
+  node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+  ```
+- `CLIENT_URL` = `<your exact Vercel frontend URL, e.g. https://<app-name>.vercel.app>` *(use `http://localhost:5173` temporarily if Vercel is not deployed yet, then update once Vercel gives you the live URL)*
+- `NODE_ENV` = `production`
 
-**Option A — Render Blueprint (`render.yaml` included at repo root):**
-1. In [Render](https://render.com), select **New → Blueprint** and connect your GitHub repository.
-2. Render automatically reads [render.yaml](../render.yaml) (`rootDir: server`, `buildCommand: npm install`, `startCommand: npm start`, `healthCheckPath: /api/health`, `NODE_ENV=production`, auto-generated `JWT_SECRET`).
-3. Fill in the two prompted variables:
-   - `MONGO_URI` = your MongoDB Atlas connection string
-   - `CLIENT_URL` = temporary `http://localhost:5173` (update to your exact Vercel URL after Step 4)
-4. Click **Apply** and wait for the deploy to finish.
+Do **not** manually override `PORT` — Railway injects it automatically and `server/server.js` reads `process.env.PORT`.
 
-**Option B — Manual Render Web Service:**
-- **Root Directory:** `server`
-- **Build Command:** `npm install`
-- **Start Command:** `npm start`
-- **Health Check Path:** `/api/health`
-- **Environment Variables:** `NODE_ENV=production`, `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL`
+### Step D: Generate Public Domain & Verify
+1. Open the service's **Settings → Networking → Public Networking** and click **Generate Domain**.
+2. Copy the generated HTTPS URL (`https://<service-name>.up.railway.app`).
+3. Open `https://<service-name>.up.railway.app/api/health` in your browser and confirm HTTP **`200`** with:
+   ```json
+   {
+     "status": "ok",
+     "service": "Smart Study Planner API",
+     "timestamp": "..."
+   }
+   ```
 
-**Verify backend:** Open `https://<service-name>.onrender.com/api/health` and confirm HTTP `200` with `{"status":"ok","service":"Smart Study Planner API",...}`.
+---
 
-> **Cold-start note:** Render's free tier spins down after ~15 minutes of inactivity. The first request after sleep may take 30–60 seconds to wake up.
+## 3. Connect & Deploy Frontend on Vercel
 
-### 4. Deploy Frontend on Vercel
-1. In [Vercel](https://vercel.com), click **Add New → Project** and import your GitHub repository.
+Existing Vercel configuration at [client/vercel.json](../client/vercel.json) is preserved intact for SPA routing (`/(.*)` → `/index.html`).
+
+1. Open [Vercel](https://vercel.com) → **Add New → Project** and import **`harinicnu07-svg/study-planner-`**.
 2. Configure:
    - **Root Directory:** `client`
    - **Framework Preset:** `Vite`
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
-3. Add Environment Variable (before deploying):
-   - `VITE_API_URL` = `https://<service-name>.onrender.com` *(exact Render URL, no trailing slash)*
-4. Click **Deploy**. SPA fallback routing for direct navigation and browser refreshes is already configured in [client/vercel.json](../client/vercel.json) (and [client/public/_redirects](../client/public/_redirects) if using Netlify).
-5. **Important — Sync CORS:** Copy your exact Vercel production URL (`https://<app-name>.vercel.app`) and set `CLIENT_URL` on Render to that exact origin (no trailing slash mismatch). Render will redeploy automatically.
-6. If you ever change `VITE_API_URL` in Vercel later, trigger a **Redeploy** because Vite bakes `VITE_*` variables into the static bundle at build time.
+3. Add Environment Variable **before** deploying:
+   - `VITE_API_URL` = `https://YOUR-RAILWAY-BACKEND-URL` *(no trailing slash needed; `client/src/services/api.js` strips trailing `/` and `/api` automatically)*
+4. Click **Deploy**.
+5. Copy your exact Vercel production URL (`https://<app-name>.vercel.app`).
+6. Return to **Railway → Service → Variables** and update `CLIENT_URL` to that exact Vercel URL (exact scheme + host, no trailing slash mismatch). Railway redeploys automatically.
+7. If you ever change `VITE_API_URL` in Vercel later, trigger a **Redeploy** because Vite inlines `VITE_*` variables at build time.
 
 ---
 
-## Live Deployment Verification Checklist
+## 4. Fallback: Deploy Backend on Render (Preserved)
 
-Run these checks on the live deployed URLs in a fresh incognito browser window (and with Postman against `https://<service-name>.onrender.com`):
+The existing [render.yaml](../render.yaml) Blueprint is preserved intact as a fallback if you ever want to deploy on Render instead:
+1. In [Render](https://render.com), choose **New → Blueprint** and connect `harinicnu07-svg/study-planner-`.
+2. Render uses `rootDir: server`, `buildCommand: npm install`, `startCommand: npm start`, `healthCheckPath: /api/health`, `NODE_ENV=production`, and auto-generates `JWT_SECRET`.
+3. Provide `MONGO_URI` and `CLIENT_URL`. *(Note: Render free tier spins down after ~15 minutes idle, causing a 30–60s cold start on the first request.)*
 
-### Backend & Security
-- [ ] `GET /api/health` returns `200` `{ status: "ok" }`
-- [ ] Request from an unauthorized origin returns `403` CORS policy error (not `500`)
-- [ ] Protected endpoint `GET /api/sessions` without token returns `401`
-- [ ] Invalid login returns `401` with clear message; no stack trace exposed in production responses
+---
 
-### Authentication & Routing (SPA + Protected Routes)
-- [ ] Opening `/dashboard` directly while logged out redirects to `/login`
-- [ ] Refreshing `/login` and `/register` directly returns HTTP `200` (not Vercel `404`)
-- [ ] **Register** User A → creates account in Atlas, omits password from response, navigates to `/dashboard`
-- [ ] Attempting to register the same email again shows duplicate email error (`409`)
+## 5. Post-Deployment Verification Checklist
+
+Run these tests against your live Railway backend and live Vercel frontend (fresh incognito window + Postman with `baseUrl` set to `https://YOUR-RAILWAY-BACKEND-URL`):
+
+### Backend, Health & Security
+- [ ] `GET /api/health` returns HTTP `200` with `{"status":"ok",...}`
+- [ ] Railway deploy logs show `MongoDB connected: <host>/smart_study_planner`
+- [ ] Request from an unauthorized origin returns HTTP `403` (`not allowed by CORS policy`), not `500`
+- [ ] Protected request (`GET /api/sessions` with no token) returns HTTP `401`
+- [ ] Invalid login returns HTTP `401` with no stack trace exposed
+
+### Auth, SPA Routing & Session Restore
+- [ ] Opening `/dashboard` while logged out redirects to `/login`
+- [ ] Direct browser refresh on `/login` and `/register` returns HTTP `200` (no Vercel `404`)
+- [ ] **Register** User A → succeeds (`201`), password omitted from JSON, navigates to `/dashboard`
+- [ ] Duplicate registration with User A's email returns HTTP `409`
 - [ ] **Logout** clears `ssp_auth_token` from `localStorage` and redirects to `/login`
-- [ ] **Login** as User A succeeds and loads `/dashboard`
-- [ ] Direct browser refresh on `/dashboard`, `/sessions`, `/sessions/new`, and `/profile` returns HTTP `200` and restores the authenticated user via `GET /api/auth/me`
-- [ ] Unknown route (e.g. `/does-not-exist`) displays the in-app 404 page
+- [ ] **Login** as User A succeeds (`200`), returns JWT, loads `/dashboard`
+- [ ] Direct refresh on `/dashboard`, `/sessions`, `/sessions/new`, and `/profile` returns HTTP `200` and restores User A via `GET /api/auth/me`
 
-### Study Session CRUD, Reminders & Progress
-- [ ] **Create** a session for today → appears on `/dashboard` and `/sessions` with accurate local date & reminder badge (`Upcoming` / `Due Now` / `Overdue`)
-- [ ] Reload page → newly created session persists from MongoDB Atlas
-- [ ] **Update** session via `/sessions/:id/edit` → edited fields save and persist
-- [ ] **Mark Complete** → status becomes `Completed`, reminder badge shows `Completed`, progress ring and completed minutes update accurately
-- [ ] **Mark Pending** → reverts status to `Pending`, progress percentage recalculates safely (and returns `0%` with zero sessions)
-- [ ] **Delete** session via confirmation modal → removed from UI and MongoDB Atlas
-
-### Cross-User Data Isolation
-- [ ] Register **User B** in a second incognito window (or Postman)
-- [ ] Verify User B sees **0** of User A's sessions on `/dashboard` and `/sessions`
-- [ ] Attempt `GET`, `PUT`, `PATCH /status`, and `DELETE` on User A's session ID using User B's JWT in Postman → all return `404`
-- [ ] Confirm User A's session remains intact in User A's account
-- [ ] Import `postman/Smart_Study_Planner.postman_collection.json`, set `baseUrl` to `https://<service-name>.onrender.com`, and verify all collection assertions pass
-
-*(Note: After finishing live verification, delete any temporary test accounts/sessions or keep a dedicated safe demo account if required for faculty evaluation.)*
+### Study Session CRUD, Status & Data Isolation
+- [ ] **Create** study session for today → appears on `/dashboard` and `/sessions` with accurate local date & reminder badge
+- [ ] Reload page → session persists from MongoDB Atlas (`smart_study_planner`)
+- [ ] **Update** study session on `/sessions/:id/edit` → changes save and persist
+- [ ] **Mark Completed** → status updates to `Completed`, reminder shows `Completed`, progress ring & completed minutes update
+- [ ] **Mark Pending** → status reverts to `Pending`, progress percentage recalculates safely (`0%` when zero sessions exist)
+- [ ] **Delete** study session via confirmation dialog → removed from UI and MongoDB Atlas
+- [ ] Register **User B** and verify User B sees **0** of User A's sessions and receives HTTP `404` on `GET`, `PUT`, `PATCH /status`, and `DELETE` against User A's session ID
+- [ ] Run `postman/Smart_Study_Planner.postman_collection.json` against `https://YOUR-RAILWAY-BACKEND-URL` and confirm all assertions pass

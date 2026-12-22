@@ -73,5 +73,7 @@
   - [x] `07-dashboard-mobile.png`
 - [x] Local Git repository initialized cleanly (no `node_modules/` or `.env` files tracked)
 - [x] Repository pushed to GitHub (`https://github.com/harinicnu07-svg/study-planner-`)
-- [ ] **Manual User Action:** Create MongoDB Atlas M0 cluster & set `MONGO_URI`
-- [ ] **Manual User Action:** Deploy `server/` (Render/Railway) and `client/` (Vercel/Netlify), set env vars + CORS, and smoke-test live URLs
+- [x] Railway backend config added (`server/railway.json`); Render Blueprint preserved as fallback (`render.yaml`)
+- [ ] **Manual User Action:** Verify MongoDB Atlas `smart_study_planner` cluster & set fresh rotated `MONGO_URI`
+- [ ] **Manual User Action:** Authorize Railway, deploy `server/` from GitHub, set env vars (`MONGO_URI`, `JWT_SECRET`, `CLIENT_URL`, `NODE_ENV=production`)
+- [ ] **Manual User Action:** Deploy `client/` on Vercel with `VITE_API_URL`, sync `CLIENT_URL` on Railway, and run live verification checklist
