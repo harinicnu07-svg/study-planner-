@@ -9,9 +9,15 @@ async function connectDB() {
 
   mongoose.set('strictQuery', true);
 
-  const conn = await mongoose.connect(mongoUri, {
-    autoIndex: true,
-  });
+  // If MONGO_URI omits a database path (e.g. Atlas default string ending in "/"),
+  // default explicitly to "smart_study_planner" instead of MongoDB's "test" database.
+  const hasDbNameInUri = /^mongodb(\+srv)?:\/\/[^/]+\/[^/?]+/.test(mongoUri);
+  const options = { autoIndex: true };
+  if (!hasDbNameInUri) {
+    options.dbName = 'smart_study_planner';
+  }
+
+  const conn = await mongoose.connect(mongoUri, options);
 
   console.log(`MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
   return conn;
