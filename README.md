@@ -274,7 +274,7 @@ Compound index: `{ user: 1, studyDate: 1, reminderTime: 1 }`.
 
 See [submission/DEPLOYMENT_LINKS.md](submission/DEPLOYMENT_LINKS.md) for the live deployment checklist and step-by-step MongoDB Atlas, Render, and Vercel/Netlify instructions.
 
-- **GitHub Repository**: https://github.com/harinicnu07-svg/study-planner- *(local commit ready; push pending repository write access)*
+- **GitHub Repository**: https://github.com/harinicnu07-svg/study-planner-
 - **Frontend Live URL**: *Pending deployment*
 - **Backend Live URL**: *Pending deployment*
 

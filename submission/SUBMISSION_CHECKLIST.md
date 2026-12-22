@@ -72,6 +72,6 @@
   - [x] `06-profile.png`
   - [x] `07-dashboard-mobile.png`
 - [x] Local Git repository initialized cleanly (no `node_modules/` or `.env` files tracked)
-- [ ] **Manual User Action:** Push committed `main` branch to `https://github.com/harinicnu07-svg/study-planner-` (currently blocked by HTTP `403` for `ashish1207kh`)
+- [x] Repository pushed to GitHub (`https://github.com/harinicnu07-svg/study-planner-`)
 - [ ] **Manual User Action:** Create MongoDB Atlas M0 cluster & set `MONGO_URI`
 - [ ] **Manual User Action:** Deploy `server/` (Render/Railway) and `client/` (Vercel/Netlify), set env vars + CORS, and smoke-test live URLs

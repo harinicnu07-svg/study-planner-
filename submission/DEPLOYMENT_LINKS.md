@@ -4,7 +4,7 @@
 
 | Deliverable | Status | URL |
 | :--- | :--- | :--- |
-| **GitHub Repository** | Local commit created on `main`; push blocked (`403` — authenticated as `ashish1207kh`) | https://github.com/harinicnu07-svg/study-planner- |
+| **GitHub Repository** | Pushed to `main` | https://github.com/harinicnu07-svg/study-planner- |
 | **Frontend Deployment (Vercel)** | Ready to deploy (`client/vercel.json` + Vite build verified) | `<PENDING: https://<app-name>.vercel.app>` |
 | **Backend Deployment (Render)** | Ready to deploy (`render.yaml` + `server/` verified locally) | `<PENDING: https://<service-name>.onrender.com>` |
 | **Backend Health Check** | Verified locally (`GET /api/health`) | `<PENDING: https://<service-name>.onrender.com/api/health>` |
