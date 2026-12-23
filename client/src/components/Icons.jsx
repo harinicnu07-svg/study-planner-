@@ -262,3 +262,66 @@ export function ListChecksIcon(props) {
     </IconBase>
   );
 }
+
+export function WandIcon({ size = 18, className = '' }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M15 4V2" />
+      <path d="M15 10V8" />
+      <path d="M12 7H10" />
+      <path d="M20 7h-2" />
+      <path d="M17.8 4.2 19 3" />
+      <path d="M12.2 9.8 3 19l2 2 9.2-9.2" />
+      <path d="m14.2 11.8-2-2" />
+      <circle cx="15" cy="7" r="1.2" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function GoldenSnitchIcon({ size = 22, className = '' }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 32 18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M11.5 9C9 5.5 5 3.5 1.5 4.2C3 6.8 6 8.2 10.2 9.4" />
+      <path d="M10.4 10.4C7.2 10.2 4.8 11 3.4 12.6C6 12.8 8.8 12.2 11.2 11" />
+      <path d="M20.5 9C23 5.5 27 3.5 30.5 4.2C29 6.8 26 8.2 21.8 9.4" />
+      <path d="M21.6 10.4C24.8 10.2 27.2 11 28.6 12.6C26 12.8 23.2 12.2 20.8 11" />
+      <circle cx="16" cy="9.5" r="4.5" fill="currentColor" fillOpacity="0.22" />
+      <circle cx="16" cy="9.5" r="4.5" />
+    </svg>
+  );
+}
+
+export function HourglassIcon(props) {
+  return (
+    <IconBase {...props}>
+      <path d="M5 22h14" />
+      <path d="M5 2h14" />
+      <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" />
+      <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" />
+    </IconBase>
+  );
+}

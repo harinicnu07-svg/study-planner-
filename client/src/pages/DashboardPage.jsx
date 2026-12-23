@@ -18,9 +18,10 @@ import {
   CalendarIcon,
   CheckCircleIcon,
   ClockIcon,
+  GoldenSnitchIcon,
+  HourglassIcon,
   ListChecksIcon,
   PlusIcon,
-  TimerIcon,
 } from '../components/Icons';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ProgressBar from '../components/ProgressBar';
@@ -187,7 +188,7 @@ export default function DashboardPage() {
           label="Completed Minutes"
           value={`${progress.totalCompletedMinutes}m`}
           meta={formatMinutes(progress.totalCompletedMinutes)}
-          icon={<TimerIcon size={18} />}
+          icon={<HourglassIcon size={18} />}
           variant="minutes"
         />
       </section>
@@ -200,8 +201,9 @@ export default function DashboardPage() {
               <h2 className="card-title">Daily Progress Tracker</h2>
               <p className="card-caption">Live completion status for today&apos;s sessions</p>
             </div>
-            <span className="badge badge--upcoming mono-num">
-              {progress.completedSessions} / {progress.totalSessions} Done
+            <span className="badge badge--upcoming mono-num" style={{ gap: '0.45rem' }}>
+              <GoldenSnitchIcon size={18} />
+              <span>{progress.completedSessions} / {progress.totalSessions} Done</span>
             </span>
           </div>
 

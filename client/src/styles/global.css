@@ -669,3 +669,130 @@ dialog::backdrop {
   background: rgba(16, 11, 20, 0.7);
   backdrop-filter: blur(4px);
 }
+
+/* =========================================================================
+ * Harry Potter Wand Cursor ("stick"), Spark Trail & Magical Polish
+ * ========================================================================= */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23fff6cc' stop-opacity='1'/%3E%3Cstop offset='55%25' stop-color='%23f2cf66' stop-opacity='0.85'/%3E%3Cstop offset='100%25' stop-color='%23d4af37' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='5' cy='5' r='4.8' fill='url(%23g)'/%3E%3Cpath d='M5 5 L27 27' stroke='%232e1a10' stroke-width='4.2' stroke-linecap='round'/%3E%3Cpath d='M5 5 L27 27' stroke='%236c3f24' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M16.5 16.5 L19.5 19.5' stroke='%23e5c158' stroke-width='4.4' stroke-linecap='round'/%3E%3Cpath d='M22 22 L27 27' stroke='%23422414' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='5' cy='5' r='1.7' fill='%23ffffff'/%3E%3C/svg%3E") 5 5, auto;
+  }
+
+  a,
+  button,
+  select,
+  label.radio-tile,
+  .filter-pill,
+  .nav-link {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cdefs%3E%3CradialGradient id='g2' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='1'/%3E%3Cstop offset='40%25' stop-color='%23ffd86b' stop-opacity='0.95'/%3E%3Cstop offset='100%25' stop-color='%23d4af37' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='6' cy='6' r='6' fill='url(%23g2)'/%3E%3Cpath d='M6 0.5 L6 11.5 M0.5 6 L11.5 6' stroke='%23fff6cc' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M6 6 L29 29' stroke='%232e1a10' stroke-width='4.4' stroke-linecap='round'/%3E%3Cpath d='M6 6 L29 29' stroke='%23784628' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M18 18 L21 21' stroke='%23f2cf66' stroke-width='4.6' stroke-linecap='round'/%3E%3Cpath d='M23.5 23.5 L29 29' stroke='%23422414' stroke-width='5.2' stroke-linecap='round'/%3E%3Ccircle cx='6' cy='6' r='2' fill='%23ffffff'/%3E%3C/svg%3E") 6 6, pointer;
+  }
+
+  input[type='text'],
+  input[type='email'],
+  input[type='password'],
+  input[type='search'],
+  input[type='number'],
+  textarea {
+    cursor: text;
+  }
+}
+
+.wand-spark-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.wand-spark {
+  position: fixed;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe6 0%, #f2cf66 55%, rgba(212, 175, 55, 0) 100%);
+  box-shadow: 0 0 8px rgba(242, 207, 102, 0.85);
+  transform: translate(-50%, -50%) scale(1);
+  animation: wand-spark-fade 0.52s var(--ease-out) forwards;
+}
+
+.wand-spark--burst {
+  background: radial-gradient(circle, #ffffff 0%, #ffd966 48%, rgba(212, 175, 55, 0) 100%);
+  box-shadow: 0 0 12px rgba(255, 217, 102, 0.95);
+  animation: wand-spark-fade 0.62s var(--ease-out) forwards;
+}
+
+@keyframes wand-spark-fade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 10px))) scale(0.15);
+  }
+}
+
+/* Hogwarts 4-House color dots strip inside sidebar footer */
+.house-crest-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding-block: 0.2rem 0.35rem;
+}
+
+.house-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  border: 1px solid rgba(239, 208, 126, 0.5);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+}
+
+.house-dot--gryffindor {
+  background: #8e1b1f;
+}
+
+.house-dot--slytherin {
+  background: #186240;
+}
+
+.house-dot--hufflepuff {
+  background: #c89620;
+}
+
+.house-dot--ravenclaw {
+  background: #1c427a;
+}
+
+/* Subtle wax-seal shimmer glow on primary buttons */
+.btn--primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(239, 208, 126, 0.24) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s var(--ease-out);
+  pointer-events: none;
+}
+
+.btn--primary:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--primary::after,
+  .wand-spark-layer {
+    display: none;
+  }
+}

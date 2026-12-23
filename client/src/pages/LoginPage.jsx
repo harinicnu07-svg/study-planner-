@@ -10,6 +10,7 @@ import {
   EyeOffIcon,
   HogwartsCrestIcon,
   ShieldCheckIcon,
+  WandIcon,
 } from '../components/Icons';
 import LoadingSpinner from '../components/LoadingSpinner';
 
@@ -108,7 +109,10 @@ export default function LoginPage() {
         </div>
 
         <div className="auth-hero">
-          <span className="auth-eyebrow">Hogwarts Archive Edition</span>
+          <span className="auth-eyebrow">
+            <WandIcon size={13} />
+            <span>Hogwarts Archive Edition</span>
+          </span>
           <h2>Structure every study term with quiet academic mastery.</h2>
           <p>
             Organize coursework inside a serene, candlelit study ledger. Track local-time

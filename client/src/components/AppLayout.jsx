@@ -162,6 +162,12 @@ export default function AppLayout() {
           <div className="sidebar-nav">{renderNavItems()}</div>
 
           <div className="sidebar-footer">
+            <div className="house-crest-dots" aria-label="Hogwarts house colors" title="Gryffindor · Slytherin · Hufflepuff · Ravenclaw">
+              <span className="house-dot house-dot--gryffindor" />
+              <span className="house-dot house-dot--slytherin" />
+              <span className="house-dot house-dot--hufflepuff" />
+              <span className="house-dot house-dot--ravenclaw" />
+            </div>
             <div className="sidebar-user">
               <span className="avatar" aria-hidden="true">
                 {getInitials(user?.name)}

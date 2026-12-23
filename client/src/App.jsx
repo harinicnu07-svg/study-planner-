@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import AppLayout from './components/AppLayout';
 import ProtectedRoute from './components/ProtectedRoute';
+import WandCursor from './components/WandCursor';
 import AddSessionPage from './pages/AddSessionPage';
 import DashboardPage from './pages/DashboardPage';
 import EditSessionPage from './pages/EditSessionPage';
@@ -14,6 +15,7 @@ import SessionsPage from './pages/SessionsPage';
 export default function App() {
   return (
     <AuthProvider>
+      <WandCursor />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Navigate to="/dashboard" replace />} />

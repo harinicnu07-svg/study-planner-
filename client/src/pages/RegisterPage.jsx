@@ -10,6 +10,7 @@ import {
   EyeOffIcon,
   HogwartsCrestIcon,
   ShieldCheckIcon,
+  WandIcon,
 } from '../components/Icons';
 import LoadingSpinner from '../components/LoadingSpinner';
 
@@ -150,7 +151,10 @@ export default function RegisterPage() {
         </div>
 
         <div className="auth-hero">
-          <span className="auth-eyebrow">Scholar Enrollment</span>
+          <span className="auth-eyebrow">
+            <WandIcon size={13} />
+            <span>Scholar Enrollment</span>
+          </span>
           <h2>Turn term deadlines into a disciplined daily record.</h2>
           <p>
             Establish your private study archive to schedule focused blocks, monitor local-time
